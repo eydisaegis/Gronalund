@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tækin okkar í Gröna Lund</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root{
+    --ink:#14213D;
+    --ink2:#1C2C52;
+    --paper:#FBF7EE;
+    --red:#C1272D;
+    --gold:#F2A93B;
+    --teal:#1B9C8F;
+    --line: rgba(20,33,61,0.14);
+    --muted: rgba(20,33,61,0.55);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% -5%, rgba(242,169,59,0.18), transparent 45%),
+      radial-gradient(circle at 100% 10%, rgba(27,156,143,0.22), transparent 40%),
+      var(--ink);
+    font-family:'Fredoka', sans-serif;
+    color:var(--paper);
+    padding-bottom:70px;
+    background-attachment:fixed;
+  }
+
+  header{
+    padding:34px 20px 18px;
+    text-align:center;
+  }
+  header .ticket-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--gold);
+    color:var(--ink);
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:16px;
+    font-weight:700;
+  }
+  header h1{
+    font-family:'Bungee', 'Fredoka', sans-serif;
+    font-size:30px;
+    font-weight:400;
+    margin:0 0 10px;
+    line-height:1.2;
+    color:var(--paper);
+    text-shadow: 2px 2px 0 rgba(193,39,45,0.5);
+    letter-spacing:0.01em;
+  }
+  header p{
+    margin:0;
+    font-size:13.5px;
+    color:rgba(251,247,238,0.65);
+    max-width:440px;
+    margin:0 auto;
+    line-height:1.5;
+  }
+  header .legend-key{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    margin-top:14px;
+    font-size:11.5px;
+    color:rgba(251,247,238,0.55);
+  }
+  header .legend-key span{display:flex; align-items:center; gap:5px;}
+
+  /* family legend */
+  .family{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin:20px auto 4px;
+    flex-wrap:wrap;
+    padding:0 16px;
+  }
+  .fam-chip{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    background:var(--paper);
+    border-radius:999px;
+    padding:6px 13px 6px 6px;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .fam-dot{
+    width:22px;height:22px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;
+    flex:0 0 auto;
+  }
+  .fam-chip .meta{font-weight:400; color:var(--muted); font-size:10.5px;}
+
+  .stats{
+    display:flex;
+    justify-content:center;
+    gap:9px;
+    margin:22px auto 0;
+    padding:0 16px;
+    max-width:560px;
+    flex-wrap:wrap;
+  }
+  .stat{
+    background:var(--paper);
+    border-radius:14px;
+    padding:9px 13px;
+    text-align:center;
+    min-width:70px;
+  }
+  .stat .n{font-family:'Space Mono', monospace; font-weight:700; font-size:16px; display:block; color:var(--ink);}
+  .stat .l{font-size:9.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;}
+  .stat .sub{font-size:8.5px; color:rgba(20,33,61,0.4);}
+
+  main{
+    max-width:600px;
+    margin:0 auto;
+    padding:26px 14px 10px;
+  }
+
+  .group{margin-bottom:26px;}
+  .group-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin:0 6px 12px;
+    padding-bottom:6px;
+    border-bottom:2px solid rgba(251,247,238,0.15);
+  }
+  .group-head h2{
+    font-family:'Bungee','Fredoka',sans-serif;
+    font-weight:400;
+    font-size:14px;
+    margin:0;
+    color:var(--gold);
+    letter-spacing:0.01em;
+  }
+  .group-head span{font-family:'Space Mono', monospace; font-size:10px; color:rgba(251,247,238,0.4);}
+
+  /* ticket stub card */
+  .card{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:14px;
+    margin-bottom:14px;
+    position:relative;
+    box-shadow:0 6px 0 rgba(0,0,0,0.18);
+    overflow:hidden;
+  }
+  .card.discontinued{opacity:0.5;}
+  .card-top{
+    padding:13px 16px 10px;
+  }
+  .top-row{display:flex; align-items:center; gap:9px; flex-wrap:wrap;}
+  .num{
+    font-family:'Space Mono', monospace;
+    font-size:10.5px;
+    color:rgba(20,33,61,0.4);
+    background:rgba(20,33,61,0.06);
+    padding:2px 6px;
+    border-radius:5px;
+  }
+  .name{font-weight:600; font-size:15.5px;}
+  .desc{font-size:12px; color:var(--muted); margin-top:4px; line-height:1.4;}
+  .flag{
+    display:inline-block;
+    font-size:9.5px;
+    font-weight:700;
+    padding:2px 8px;
+    border-radius:999px;
+    margin-top:7px;
+    background:var(--red);
+    color:#fff;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+
+  .perf{
+    height:0;
+    border-top:2px dashed rgba(20,33,61,0.18);
+    position:relative;
+    margin:0 14px;
+  }
+  .perf::before, .perf::after{
+    content:'';
+    position:absolute;
+    top:-7px;
+    width:14px;height:14px;
+    border-radius:50%;
+    background:var(--ink);
+  }
+  .perf::before{left:-21px;}
+  .perf::after{right:-21px;}
+
+  .people-table{
+    padding:10px 16px 14px;
+  }
+  .prow{
+    display:grid;
+    grid-template-columns:1fr auto auto;
+    align-items:center;
+    gap:10px;
+    padding:7px 0;
+  }
+  .prow + .prow{border-top:1px solid rgba(20,33,61,0.07);}
+  .prow.disabled{opacity:0.4;}
+  .p-id{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    min-width:0;
+  }
+  .p-dot{
+    width:22px;height:22px;border-radius:50%;
+    flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;
+  }
+  .p-note{font-size:9.5px; color:var(--muted); line-height:1.2;}
+
+  .toggle{
+    width:32px;height:32px;
+    border-radius:9px;
+    border:1.5px solid rgba(20,33,61,0.16);
+    background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    transition:all .12s ease;
+    flex:0 0 auto;
+  }
+  .toggle svg{width:16px;height:16px; opacity:0.35;}
+  .toggle.want.active{background:var(--gold); border-color:var(--gold);}
+  .toggle.want.active svg{opacity:1;}
+  .toggle.done.active{background:var(--teal); border-color:var(--teal);}
+  .toggle.done.active svg{stroke:#fff; opacity:1;}
+  .toggle.want.active svg{fill:var(--ink); stroke:var(--ink);}
+  .toggle.disabled{cursor:not-allowed; opacity:0.3; pointer-events:none;}
+
+  .col-label{
+    font-family:'Space Mono', monospace;
+    font-size:8.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:rgba(251,247,238,0.4);
+    text-align:center;
+  }
+  .table-head{
+    display:grid;
+    grid-template-columns:1fr auto auto;
+    gap:10px;
+    padding:0 16px 6px;
+    margin-top:2px;
+  }
+  .table-head span:not(:first-child){width:32px; text-align:center;}
+
+  .reset-btn{
+    display:block;
+    margin:30px auto 0;
+    background:transparent;
+    border:1.5px dashed rgba(251,247,238,0.3);
+    color:rgba(251,247,238,0.55);
+    font-family:'Fredoka', sans-serif;
+    font-size:12.5px;
+    padding:9px 18px;
+    border-radius:999px;
+    cursor:pointer;
+  }
+  .reset-btn:active{background:rgba(251,247,238,0.08);}
+
+  footer{
+    text-align:center;
+    font-size:10.5px;
+    color:rgba(251,247,238,0.35);
+    padding:20px 20px 0;
+    font-family:'Space Mono', monospace;
+    letter-spacing:0.04em;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="ticket-tag">✷ Fjölskylduferð · Gröna Lund</span>
+  <h1>Hvað ætlum við að gera?</h1>
+  <p>Merkið gula stjörnu við það sem þið viljið gera, og græna hakið þegar það er búið.</p>
+  <div class="legend-key">
+    <span>★ Vil fara</span>
+    <span>✓ Búin/n</span>
+  </div>
+</header>
+
+<div class="family" id="familyLegend"></div>
+
+<div class="stats" id="statsRow"></div>
+
+<main id="main"></main>
+
+<button class="reset-btn" id="resetBtn">Núllstilla öll merki</button>
+
+<footer>GRÖNA LUND · 27 TÆKI SAMTALS</footer>
+
+<script>
+const PEOPLE = [
+  {id:'ey', name:'Eydís', short:'E', color:'#14213D'},
+  {id:'va', name:'Valtýr', short:'V', color:'#1B9C8F'},
+  {id:'em', name:'Emelía', short:'Em', color:'#F2A93B', meta:'8 ára · 140 cm'},
+  {id:'br', name:'Bríet', short:'B', color:'#C1272D', meta:'5 ára · 110 cm'},
+];
+
+const RIDES = [
+  {id:1, group:"Engin lágmarkshæð", name:"Cirkuskarusellen", desc:"Klassísk sirkushringekja",
+   p:{ey:'ok',va:'ok',em:'ok',br:'ok'}},
+  {id:2, group:"Engin lágmarkshæð", name:"Flygande Elefanterna", desc:"Fljúgandi fílar sem hægt er að stýra",
+   note:{br:"þarf 120 cm ein"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'adult'}},
+  {id:3, group:"Engin lágmarkshæð", name:"House of Nightmares", desc:"Hryllingshús. Sérstakur miði þarf",
+   note:{em:"frá 7 ára með fullorðnum, 11 ára ein", br:"of ung, jafnvel með fullorðnum"},
+   p:{ey:'ok',va:'ok',em:'adult',br:'no'}},
+  {id:4, group:"Engin lágmarkshæð", name:"Kärlekstunneln", desc:"Ævintýraleg bátsferð fyrir alla fjölskylduna",
+   p:{ey:'ok',va:'ok',em:'ok',br:'ok'}},
+  {id:5, group:"Engin lágmarkshæð", name:"Lustiga Huset", desc:"Skrítin herbergi, sveiflandi brýr og fljúgandi teppi",
+   note:{br:"með fullorðnum (0–6 ára)"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'adult'}},
+  {id:6, group:"Engin lágmarkshæð", name:"Nyckelpigan", desc:"Lítill rússíbani fyrir yngri gesti",
+   note:{br:"þarf 120 cm ein"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'adult'}},
+  {id:7, group:"Engin lágmarkshæð", name:"Pettson o Findus Värld", desc:"Leik- og ævintýraheimur fyrir yngri börn",
+   p:{ey:'ok',va:'ok',em:'ok',br:'ok'}},
+  {id:8, group:"Engin lágmarkshæð", name:"Tuff-Tuff Tåget", desc:"Lítill barna-rússíbani",
+   p:{ey:'ok',va:'ok',em:'ok',br:'ok'}},
+  {id:9, group:"Engin lágmarkshæð", name:"Veteranbilarna", desc:"Gamaldags bílar sem aka eftir braut",
+   p:{ey:'ok',va:'ok',em:'ok',br:'ok'}},
+
+  {id:10, group:"Lágmarkshæð 95 cm", name:"Blå Tåget", desc:"Klassísk draugalest",
+   note:{br:"með fullorðnum (0–6 ára)"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'adult'}},
+  {id:11, group:"Lágmarkshæð 95 cm", name:"Barnradiobilarna", desc:"Klessubílar fyrir börn",
+   note:{em:"of stór — hámark 130 cm"},
+   p:{ey:'ok',va:'ok',em:'no',br:'ok'}},
+  {id:12, group:"Lágmarkshæð 95 cm", name:"Pumpen", desc:"Stór sveifla með hraða og falli",
+   note:{br:"þarf 120 cm og 6 ára ein"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'adult'}},
+
+  {id:13, group:"Lágmarkshæð 100 cm", name:"Lyktan", desc:"Snúnings- og falltæki",
+   note:{br:"þarf 120 cm og 6 ára ein"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'adult'}},
+  {id:14, group:"Lágmarkshæð 100 cm", name:"Spindeln", desc:"Snýst hratt í hringi",
+   note:{br:"þarf 130 cm og 8 ára ein"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'adult'}},
+
+  {id:15, group:"Lágmarkshæð 105 cm", name:"Tekopparna", desc:"Snúningsbollar í tebollaheimi",
+   note:{br:"þarf 120 cm ein"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'adult'}},
+
+  {id:16, group:"Lágmarkshæð 110 cm", name:"Kvasten", desc:"Rússíbani þar sem sætin hanga undir brautinni",
+   note:{br:"þarf 120 cm ein · athuga hæð við innganginn"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'adult'}},
+  {id:17, group:"Lágmarkshæð 110 cm", name:"Kättingflygaren", desc:"Keðjuhringekja sem flýgur yfir vatnið",
+   note:{br:"þarf 120 cm og 6 ára ein · athuga hæð"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'adult'}},
+
+  {id:18, group:"Lágmarkshæð 120 cm", name:"K-Pop Bumpers", desc:"Klessubílar með K-pop tónlist",
+   note:{br:"of lítil (þarf 120 cm)"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'no'}},
+  {id:19, group:"Lágmarkshæð 120 cm", name:"Eclipse", desc:"Ein hæsta keðjuhringekja heims",
+   note:{br:"of lítil (þarf 120 cm)"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'no'}},
+  {id:20, group:"Lágmarkshæð 120 cm", name:"Twister", desc:"Snúinn rússíbani úr tré — ekki í gangi",
+   discontinued:true,
+   p:{ey:'no',va:'no',em:'no',br:'no'}},
+
+  {id:21, group:"Lágmarkshæð 130 cm", name:"Bläckfisken", desc:"Kolkrabbatæki sem snýst yfir vatninu",
+   note:{br:"of lítil (þarf 130 cm)"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'no'}},
+
+  {id:22, group:"Lágmarkshæð 140 cm", name:"Fritt Fall", desc:"Fallturn, lóðrétt upp og niður",
+   note:{em:"nákvæmlega á mörkunum — mælt við innganginn", br:"of lítil (þarf 140 cm)"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'no'}},
+  {id:23, group:"Lágmarkshæð 140 cm", name:"Fritt Fall Tilt", desc:"Fallturn með halla áður en fallið hefst",
+   note:{em:"nákvæmlega á mörkunum — mælt við innganginn", br:"of lítil (þarf 140 cm)"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'no'}},
+  {id:24, group:"Lágmarkshæð 140 cm", name:"Ikaros", desc:"Fallturn — farþegar falla í 90° stöðu",
+   note:{em:"nákvæmlega á mörkunum — mælt við innganginn", br:"of lítil (þarf 140 cm)"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'no'}},
+  {id:25, group:"Lágmarkshæð 140 cm", name:"Insane", desc:"Öflugur rússíbani þar sem vagnarnir snúast",
+   note:{em:"nákvæmlega á mörkunum — mælt við innganginn", br:"of lítil (þarf 140 cm)"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'no'}},
+  {id:26, group:"Lágmarkshæð 140 cm", name:"Katapulten", desc:"Skýtur farþegum hratt upp og niður",
+   note:{em:"nákvæmlega á mörkunum — mælt við innganginn", br:"of lítil (þarf 140 cm)"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'no'}},
+  {id:27, group:"Lágmarkshæð 140 cm", name:"Monster", desc:"Stór rússíbani — sætin hanga undir brautinni",
+   note:{em:"nákvæmlega á mörkunum — mælt við innganginn", br:"of lítil (þarf 140 cm)"},
+   p:{ey:'ok',va:'ok',em:'ok',br:'no'}},
+];
+
+const GROUP_ORDER = [
+  "Engin lágmarkshæð","Lágmarkshæð 95 cm","Lágmarkshæð 100 cm","Lágmarkshæð 105 cm",
+  "Lágmarkshæð 110 cm","Lágmarkshæð 120 cm","Lágmarkshæð 130 cm","Lágmarkshæð 140 cm",
+];
+
+// state[key] = { want: bool, done: bool }, key = `${personId}-${rideId}`
+let state = {};
+const STORAGE_KEY = "gronalund-fjolskylda-v2";
+
+async function loadState(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY);
+    if(res && res.value) state = JSON.parse(res.value);
+  }catch(e){ state = {}; }
+}
+async function saveState(){
+  try{ await window.storage.set(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e){ console.error("Gat ekki vistað", e); }
+}
+function getEntry(key){
+  return state[key] || {want:false, done:false};
+}
+
+function renderLegend(){
+  const el = document.getElementById('familyLegend');
+  el.innerHTML = PEOPLE.map(p => `
+    <div class="fam-chip">
+      <span class="fam-dot" style="background:${p.color}">${p.short}</span>
+      ${p.name}${p.meta ? `<span class="meta">${p.meta}</span>` : ''}
+    </div>
+  `).join('');
+}
+
+function renderStats(){
+  const el = document.getElementById('statsRow');
+  el.innerHTML = PEOPLE.map(p => {
+    const eligible = RIDES.filter(r => r.p[p.id] !== 'no');
+    const done = eligible.filter(r => getEntry(`${p.id}-${r.id}`).done).length;
+    const want = eligible.filter(r => getEntry(`${p.id}-${r.id}`).want && !getEntry(`${p.id}-${r.id}`).done).length;
+    return `<div class="stat"><span class="n" style="color:${p.color}">${done}/${eligible.length}</span><span class="l">${p.name}</span><span class="sub">${want} á óskalista</span></div>`;
+  }).join('');
+}
+
+const STAR_SVG = `<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z" stroke="#14213D" stroke-width="1.5" fill="none"/></svg>`;
+const CHECK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#14213D" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+function render(){
+  renderLegend();
+  renderStats();
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+
+  GROUP_ORDER.forEach(groupName => {
+    const items = RIDES.filter(r => r.group === groupName);
+    if(items.length === 0) return;
+
+    const groupEl = document.createElement('div');
+    groupEl.className = 'group';
+    const head = document.createElement('div');
+    head.className = 'group-head';
+    head.innerHTML = `<h2>${groupName}</h2><span>${items.length} tæki</span>`;
+    groupEl.appendChild(head);
+
+    items.forEach(ride => {
+      const card = document.createElement('div');
+      card.className = 'card' + (ride.discontinued ? ' discontinued' : '');
+
+      const cardTop = document.createElement('div');
+      cardTop.className = 'card-top';
+      cardTop.innerHTML = `
+        <div class="top-row">
+          <span class="num">#${String(ride.id).padStart(2,'0')}</span>
+          <span class="name">${ride.name}</span>
+        </div>
+        <div class="desc">${ride.desc}</div>
+        ${ride.discontinued ? '<span class="flag">Ekki í gangi</span>' : ''}
+      `;
+      card.appendChild(cardTop);
+
+      const perf = document.createElement('div');
+      perf.className = 'perf';
+      card.appendChild(perf);
+
+      const tableHead = document.createElement('div');
+      tableHead.className = 'table-head';
+      tableHead.innerHTML = `<span></span><span class="col-label" style="color:rgba(20,33,61,0.3)">★</span><span class="col-label" style="color:rgba(20,33,61,0.3)">✓</span>`;
+      card.appendChild(tableHead);
+
+      const table = document.createElement('div');
+      table.className = 'people-table';
+
+      PEOPLE.forEach(person => {
+        const status = ride.p[person.id];
+        const isOk = status !== 'no' && !ride.discontinued;
+        const key = `${person.id}-${ride.id}`;
+        const entry = getEntry(key);
+
+        const note = (ride.note && ride.note[person.id]) ? ride.note[person.id] : (status === 'adult' ? 'með fullorðnum' : '');
+
+        const prow = document.createElement('div');
+        prow.className = 'prow' + (!isOk ? ' disabled' : '');
+
+        const idCell = document.createElement('div');
+        idCell.className = 'p-id';
+        idCell.innerHTML = `
+          <span class="p-dot" style="background:${person.color}">${person.short}</span>
+          ${note ? `<span class="p-note">${note}</span>` : ''}
+        `;
+
+        const wantBtn = document.createElement('div');
+        wantBtn.className = 'toggle want' + (entry.want ? ' active' : '') + (!isOk ? ' disabled' : '');
+        wantBtn.innerHTML = STAR_SVG;
+
+        const doneBtn = document.createElement('div');
+        doneBtn.className = 'toggle done' + (entry.done ? ' active' : '') + (!isOk ? ' disabled' : '');
+        doneBtn.innerHTML = CHECK_SVG;
+
+        if(isOk){
+          wantBtn.addEventListener('click', async () => {
+            const e = getEntry(key);
+            e.want = !e.want;
+            state[key] = e;
+            await saveState();
+            render();
+          });
+          doneBtn.addEventListener('click', async () => {
+            const e = getEntry(key);
+            e.done = !e.done;
+            if(e.done) e.want = true;
+            state[key] = e;
+            await saveState();
+            render();
+          });
+        }
+
+        prow.appendChild(idCell);
+        prow.appendChild(wantBtn);
+        prow.appendChild(doneBtn);
+        table.appendChild(prow);
+      });
+
+      card.appendChild(table);
+      groupEl.appendChild(card);
+    });
+
+    main.appendChild(groupEl);
+  });
+}
+
+document.getElementById('resetBtn').addEventListener('click', async () => {
+  state = {};
+  await saveState();
+  render();
+});
+
+(async () => {
+  await loadState();
+  render();
+})();
+</script>
+</body>
+</html>
